@@ -5,7 +5,7 @@
 curl -O http://nativedocuments.wordsdk.com/downloads/NativeDocumentsServices.initd.x86_64.deb && \
 sudo dpkg --install NativeDocumentsServices.initd.x86_64.deb && \
 bash -c 'source /opt/NativeDocumentsServices/NativeDocumentsServices.config && \echo Listening on $NDS_SERVICE_ARGS'</code></pre>
-## Manually start / stop the service
+## Manually start / stop the service (optional)
 <pre><code>sudo initctl stop NativeDocumentsServices    # start service manually
 sudo initctl start NativeDocumentsServices   # stop service manually</code></pre>
 ##Expose service externally (Not Recommended; For Debug or Load Balancing)
