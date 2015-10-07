@@ -8,7 +8,7 @@ bash -c 'source /opt/NativeDocumentsServices/NativeDocumentsServices.config && \
 #### Manually start / stop the service (optional)
 <pre><code>sudo initctl stop NativeDocumentsServices    # start service manually
 sudo initctl start NativeDocumentsServices   # stop service manually</code></pre>
-#### Expose service externally (Not Recommended; For Debug or Load Balancing)
+#### Expose service externally (Not Recommended; Used for Debugging or Load Balancing Worker)
 <pre><code># Expose the service at port 9015
 sudo initctl stop NativeDocumentsServices; \
 sudo sed 's/^NDS_SERVICE_ARGS=.*$/NDS_SERVICE_ARGS=0.0.0.0:9015/g' -i /opt/NativeDocumentsServices/NativeDocumentsServices.config && \
