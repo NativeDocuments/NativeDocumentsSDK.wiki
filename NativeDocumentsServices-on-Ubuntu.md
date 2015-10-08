@@ -34,7 +34,7 @@ server {\n\
   }\n\
   location / {\n\
       root /opt/NativeDocumentsServices;\n\
-      rewrite ^ /convert.html break;\n\
+      rewrite ^ /converter.html break;\n\
   }\n\
   error_page   500 502 503 504  /50x.html;\n\
   location = /50x.html {\n\
