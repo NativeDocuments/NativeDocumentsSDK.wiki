@@ -23,11 +23,18 @@ sudo /etc/init.d/nginx stop; \
 sudo bash -c 'source /opt/NativeDocumentsServices/NativeDocumentsServices.config && echo -e "\
 server {\n\
   listen 8080;\n\
-  location / {\n\
+  location ~ \"^/v1/.+/.+\$\" {\n\
+      if (\$request_method = GET) {\n\
+         rewrite \"^/v1/.+/convert\$\" \"/\" permanent;\n\
+      }\n\
       proxy_pass http://127.0.0.1:`echo $NDS_SERVICE_ARGS | sed s/.*://g`;\n\
       proxy_read_timeout 60m;\n\
       proxy_set_header Host \$host;
       client_max_body_size 50m;\n\
+  }\n\
+  location / {\n\
+      root /opt/NativeDocumentsServices;\n\
+      rewrite ^ /convert.html break;\n\
   }\n\
   error_page   500 502 503 504  /50x.html;\n\
   location = /50x.html {\n\
