@@ -29,7 +29,7 @@ server {\n\
       }\n\
       proxy_pass http://127.0.0.1:`echo $NDS_SERVICE_ARGS | sed s/.*://g`;\n\
       proxy_read_timeout 60m;\n\
-      proxy_set_header Host \$host;
+      proxy_set_header Host \$host;\n\
       client_max_body_size 50m;\n\
   }\n\
   location / {\n\
