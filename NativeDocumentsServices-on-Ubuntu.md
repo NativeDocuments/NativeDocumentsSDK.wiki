@@ -2,7 +2,7 @@
 <pre><code>sudo apt-get update        # Always update!</code></pre>
 #### Install NativeDocumentsServices as a Local Service (Recommended)
 <pre><code>sudo apt-get install curl --yes && \
-curl -O http://nativedocuments.wordsdk.com/downloads/NativeDocumentsServices.initd.x86_64.deb && \
+curl -O http://downloads.nativedocuments.com/NativeDocumentsServices.initd.x86_64.deb && \
 sudo dpkg --install NativeDocumentsServices.initd.x86_64.deb && \
 bash -c 'source /opt/NativeDocumentsServices/NativeDocumentsServices.config && \echo Listening on $NDS_SERVICE_ARGS'</code></pre>
 #### Manually start / stop the service (optional)
